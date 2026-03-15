@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Proceso Administrativo: Visión Cíclica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .cycle-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+        }
+
+        .cycle-node {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            color: white;
+            z-index: 20;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 4px solid transparent;
+        }
+
+        .cycle-node:hover {
+            transform: scale(1.15) !important;
+            border-color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .cycle-node.active {
+            transform: scale(1.1);
+            border-color: rgba(255,255,255,0.8);
+            ring: 4px;
+            ring-color: inherit;
+        }
+
+        /* Positions */
+        .node-p { top: 0; left: 50%; transform: translateX(-50%); background-color: #3b82f6; } 
+        .node-o { top: 50%; right: 0; transform: translateY(-50%); background-color: #10b981; } 
+        .node-d { bottom: 0; left: 50%; transform: translateX(-50%); background-color: #f59e0b; } 
+        .node-c { top: 50%; left: 0; transform: translateY(-50%); background-color: #ef4444; } 
+
+        .flow-path {
+            stroke-dasharray: 8;
+            animation: dash 30s linear infinite;
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: -500; }
+        }
+
+        .info-card {
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .info-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .center-display {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+            z-index: 15;
+            text-align: center;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .animate-spin-slow {
+            animation: spin 8s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-slate-900 text-white py-6 px-8 shadow-lg">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold tracking-tight">El Proceso Administrativo</h1>
+                <p class="text-slate-400 text-sm mt-1 uppercase tracking-widest font-semibold">Visión cíclica en entornos VUCA / BANI</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-6 md:p-10">
+        <div class="flex flex-col lg:row gap-12 lg:flex-row">
+            
+            <!-- Columna Izquierda (65%): Contenido -->
+            <section class="lg:w-[60%] space-y-8">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-slate-900 leading-tight">
+                        La Administración como <span class="text-blue-600">Sistema Adaptativo</span>.
+                    </h2>
+                    <p class="mt-4 text-lg text-slate-600 leading-relaxed">
+                        En entornos <strong>VUCA/BANI</strong>, el proceso no se detiene en el control. Se convierte en una espiral de aprendizaje continuo donde cada ajuste es el insumo de una nueva estrategia.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="bg-blue-50 p-6 rounded-2xl border-l-8 border-blue-500">
+                        <h3 class="font-bold text-blue-900 flex items-center gap-2">
+                            <i data-lucide="refresh-ccw" class="w-5 h-5"></i> El Ciclo de Retroalimentación
+                        </h3>
+                        <p class="text-blue-800 text-sm mt-2">
+                            La verdadera potencia del PA reside en su capacidad de auto-corrección. Las flechas internas del diagrama representan canales críticos de comunicación que ignoran la jerarquía lineal para priorizar la supervivencia organizacional.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="prose prose-slate max-w-none">
+                    <h3 class="text-xl font-bold">Principios de la Visión Cíclica</h3>
+                    <div class="space-y-4 mt-4">
+                        <div class="flex gap-4">
+                            <div class="bg-slate-200 p-2 rounded-lg h-fit"><i data-lucide="Zap" class="text-slate-700"></i></div>
+                            <div>
+                                <h4 class="font-bold">Agilidad Decisoria</h4>
+                                <p class="text-sm text-slate-600">Capacidad de transitar de la Planeación a la Ejecución (Dirección) sin cuellos de botella burocráticos.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="bg-slate-200 p-2 rounded-lg h-fit"><i data-lucide="Search" class="text-slate-700"></i></div>
+                            <div>
+                                <h4 class="font-bold">Control Preventivo</h4>
+                                <p class="text-sm text-slate-600">Monitoreo que no solo detecta errores pasados, sino que predice fragilidades futuras (Enfoque BANI).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Columna Derecha (40%): Infografía Altamente Interactiva -->
+            <aside class="lg:w-[40%] flex flex-col items-center">
+                <div class="sticky top-10 w-full bg-white border border-slate-200 rounded-[2.5rem] p-8 flex flex-col items-center shadow-xl overflow-hidden">
+                    <div class="mb-6 text-center">
+                        <h3 class="text-slate-800 font-bold text-lg">Explora las Fases</h3>
+                        <p class="text-slate-400 text-xs uppercase tracking-widest mt-1">Pulsa en un nodo para profundizar</p>
+                    </div>
+                    
+                    <div class="cycle-container flex items-center justify-center">
+                        <!-- SVG para flujos -->
+                        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 320 320">
+                            <!-- Círculo de fondo -->
+                            <circle cx="160" cy="160" r="110" fill="none" stroke="#f1f5f9" stroke-width="20" />
+                            <!-- Trayectoria de flujo -->
+                            <circle cx="160" cy="160" r="110" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="10 5" class="flow-path" />
+                            
+                            <!-- Conectores de Feedback Internos -->
+                            <path d="M 160 230 L 160 90" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrowhead)" opacity="0.4" />
+                            <path d="M 90 160 L 230 160" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4" marker-end="url(#arrowhead)" opacity="0.4" />
+
+                            <defs>
+                                <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                                    <polygon points="0 0, 10 3.5, 0 7" fill="#94a3b8" />
+                                </marker>
+                            </defs>
+                        </svg>
+
+                        <!-- Pantalla Central -->
+                        <div class="center-display" id="centerDisplay">
+                            <div id="centerContent">
+                                <i data-lucide="mouse-pointer-2" class="w-8 h-8 text-slate-300 mx-auto animate-bounce"></i>
+                                <span class="text-[10px] font-bold text-slate-400 uppercase">Selecciona</span>
+                            </div>
+                        </div>
+
+                        <!-- Nodos -->
+                        <div class="cycle-node node-p" data-phase="p" id="btn-p">
+                            <i data-lucide="target" class="w-6 h-6 mb-1"></i>
+                            <span class="text-[10px]">P</span>
+                        </div>
+                        <div class="cycle-node node-o" data-phase="o" id="btn-o">
+                            <i data-lucide="network" class="w-6 h-6 mb-1"></i>
+                            <span class="text-[10px]">O</span>
+                        </div>
+                        <div class="cycle-node node-d" data-phase="d" id="btn-d">
+                            <i data-lucide="users" class="w-6 h-6 mb-1"></i>
+                            <span class="text-[10px]">D</span>
+                        </div>
+                        <div class="cycle-node node-c" data-phase="c" id="btn-c">
+                            <i data-lucide="gauge" class="w-6 h-6 mb-1"></i>
+                            <span class="text-[10px]">C</span>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Informativa Dinámica -->
+                    <div id="infoCard" class="info-card mt-10 w-full bg-slate-50 rounded-2xl p-5 border border-slate-100 min-h-[160px]">
+                        <div id="cardContent">
+                            <div class="flex items-center gap-2 mb-2">
+                                <div id="phaseIndicator" class="w-3 h-3 rounded-full bg-slate-300"></div>
+                                <h4 id="phaseTitle" class="font-bold text-slate-800">Inicia el recorrido</h4>
+                            </div>
+                            <p id="phaseDesc" class="text-sm text-slate-500 italic">Haz clic en cualquier fase para ver cómo se adapta a la complejidad actual.</p>
+                            <div id="aniTag" class="mt-4 flex flex-wrap gap-2 hidden">
+                                <span class="text-[10px] bg-white px-2 py-1 rounded-full border border-slate-200 font-bold text-slate-600">ENFOQUE VUCA</span>
+                                <span class="text-[10px] bg-white px-2 py-1 rounded-full border border-slate-200 font-bold text-slate-600">ENFOQUE BANI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        const phaseData = {
+            p: {
+                title: "Planeación Adaptativa",
+                color: "#3b82f6",
+                icon: "target",
+                desc: "No más planes a 5 años estáticos. Hoy planeamos por escenarios, aceptando la incertidumbre y manteniendo la flexibilidad para pivotar.",
+                vuca: "Reduce la Ambigüedad",
+                centerText: "VISIÓN"
+            },
+            o: {
+                title: "Organización Ágil",
+                color: "#10b981",
+                icon: "network",
+                desc: "Estructuras líquidas y equipos empoderados. La organización debe ser capaz de reconfigurarse ante la fragilidad del mercado.",
+                vuca: "Domina la Complejidad",
+                centerText: "RED"
+            },
+            d: {
+                title: "Dirección Empática",
+                color: "#f59e0b",
+                icon: "users",
+                desc: "Liderazgo que gestiona la ansiedad (BANI) y comunica con claridad para transformar el miedo en acción coordinada.",
+                vuca: "Combate la Incertidumbre",
+                centerText: "EQUIPO"
+            },
+            c: {
+                title: "Control en Tiempo Real",
+                color: "#ef4444",
+                icon: "gauge",
+                desc: "Medición constante basada en datos vivos. El control detecta la 'no linealidad' antes de que se convierta en crisis.",
+                vuca: "Mitiga la Volatilidad",
+                centerText: "AJUSTE"
+            }
+        };
+
+        const nodes = document.querySelectorAll('.cycle-node');
+        const infoCard = document.getElementById('infoCard');
+        const phaseTitle = document.getElementById('phaseTitle');
+        const phaseDesc = document.getElementById('phaseDesc');
+        const phaseIndicator = document.getElementById('phaseIndicator');
+        const aniTag = document.getElementById('aniTag');
+        const centerDisplay = document.getElementById('centerDisplay');
+        const centerContent = document.getElementById('centerContent');
+
+        function updateDisplay(phaseId) {
+            const data = phaseData[phaseId];
+            
+            // Update Card
+            infoCard.classList.remove('visible');
+            
+            setTimeout(() => {
+                phaseTitle.innerText = data.title;
+                phaseDesc.innerText = data.desc;
+                phaseIndicator.style.backgroundColor = data.color;
+                aniTag.classList.remove('hidden');
+                
+                // Update Center
+                centerDisplay.style.border = `4px solid ${data.color}`;
+                centerContent.innerHTML = `
+                    <div style="color: ${data.color}" class="animate-pulse">
+                        <i data-lucide="${data.icon}" class="w-8 h-8 mx-auto"></i>
+                        <span class="text-[12px] font-black">${data.centerText}</span>
+                    </div>
+                `;
+                lucide.createIcons();
+                
+                infoCard.classList.add('visible');
+            }, 200);
+
+            // Highlight Node
+            nodes.forEach(n => n.classList.remove('active', 'ring-4'));
+            document.getElementById(`btn-${phaseId}`).classList.add('active');
+        }
+
+        nodes.forEach(node => {
+            node.addEventListener('click', () => {
+                updateDisplay(node.dataset.phase);
+            });
+
+            node.addEventListener('mouseenter', () => {
+                node.style.boxShadow = `0 0 20px ${phaseData[node.dataset.phase].color}66`;
+            });
+
+            node.addEventListener('mouseleave', () => {
+                if (!node.classList.contains('active')) {
+                    node.style.boxShadow = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
